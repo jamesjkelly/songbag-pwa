@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f4d3a">
+  <meta name="description" content="Zero-dependency American &amp; Irish Songbag PWA for banjo and singing practice.">
+  <title>American &amp; Irish Songbag</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Google Consent Mode v2 Defaults (must execute BEFORE GTM-WQ66LCQ) -->
+  <script>
+    window.GTM_CONTAINER_ID = 'GTM-WQ66LCQ';
+    window.GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+    window.dataLayer = window.dataLayer || [];
+    window.__gtmScriptLoaded = false;
+    function gtag() { dataLayer.push(arguments); }
+    window.gtag = gtag;
+
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+
+    try {
+      if (window.localStorage && localStorage.getItem('songbag_consent_v1') === 'granted') {
+        gtag('consent', 'update', {
+          analytics_storage: 'granted'
+        });
+      }
+    } catch (_) {
+      // Ignore storage access errors
+    }
+  </script>
+  <!-- Google Tag Manager (GTM-WQ66LCQ) -->
+  <script>
+    (function loadGtm(w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      var dl = l !== 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      j.onload = function onGtmLoad() {
+        w.__gtmScriptLoaded = true;
+        w.dispatchEvent(new Event('ga-ready'));
+      };
+      j.onerror = function onGtmErr() {
+        w.__gtmScriptLoaded = false;
+      };
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-WQ66LCQ');
+  </script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQ66LCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <header class="app-header">
+    <div class="header-brand">
+      <img src="./icons/icon-192.png" alt="" class="brand-icon" width="36" height="36">
+      <div>
+        <h1>American &amp; Irish Songbag</h1>
+        <p class="subtitle">Banjo &amp; Singing Practice Repertoire</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span id="network-status" class="status-pill status-online" role="status" aria-live="polite">Online</span>
+      <button id="btn-install-pwa" class="btn btn-accent" type="button" hidden>Install App</button>
+      <button id="btn-open-bookmarklet" class="btn btn-secondary" type="button">Bookmarklet</button>
+      <button id="btn-export-json" class="btn btn-secondary" type="button">Export JSON</button>
+      <button id="btn-import-json" class="btn btn-secondary" type="button">Import JSON</button>
+      <input id="import-file-input" type="file" accept="application/json,.json" hidden>
+      <button id="btn-new-song" class="btn btn-primary" type="button">+ New Song</button>
+    </div>
+  </header>
+
+  <!-- One-Click Quick-Add Bar -->
+  <section class="quick-add-bar" aria-label="Quick-Add Song">
+    <form id="quick-add-form" class="quick-add-form">
+      <label class="sr-only" for="quick-url">Song URL</label>
+      <input
+        id="quick-url"
+        type="url"
+        placeholder="Paste song URL (thesession.org, chordie.com, bluegrass.com...)"
+        autocomplete="off"
+      >
+      <label class="sr-only" for="quick-title">Song Title</label>
+      <input
+        id="quick-title"
+        type="text"
+        placeholder="Song title (required if no URL)"
+        autocomplete="off"
+      >
+      <label class="sr-only" for="quick-tradition">Tradition</label>
+      <select id="quick-tradition" aria-label="Tradition">
+        <option value="American">American</option>
+        <option value="Irish">Irish</option>
+      </select>
+      <label class="sr-only" for="quick-tuning">Banjo Tuning</label>
+      <select id="quick-tuning" aria-label="Banjo Tuning">
+        <option value="Open G">Open G</option>
+        <option value="Double C">Double C</option>
+        <option value="Sawmill">Sawmill</option>
+        <option value="Standard">Standard</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Quick Add</button>
+    </form>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Sidebar: Song Library & Filters -->
+    <aside class="library-panel" aria-label="Song Library">
+      <div class="library-controls">
+        <div class="search-row">
+          <label class="sr-only" for="search-input">Search songs</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search title, key, tuning, lyrics, notes..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="filter-row">
+          <select id="filter-tradition" aria-label="Filter by tradition">
+            <option value="all">All Traditions</option>
+            <option value="American">American</option>
+            <option value="Irish">Irish</option>
+          </select>
+
+          <select id="filter-tuning" aria-label="Filter by banjo tuning">
+            <option value="all">All Tunings</option>
+            <option value="Open G">Open G</option>
+            <option value="Double C">Double C</option>
+            <option value="Sawmill">Sawmill</option>
+            <option value="Standard">Standard</option>
+          </select>
+
+          <select id="sort-songs" aria-label="Sort songs">
+            <option value="updated">Recently Updated</option>
+            <option value="practiced">Recently Practiced</option>
+            <option value="most_practiced">Most Practiced</option>
+            <option value="title">Title (A–Z)</option>
+          </select>
+        </div>
+
+        <div class="filter-footer">
+          <button id="btn-filter-favorites" class="btn-chip" type="button" aria-pressed="false">
+            &#9733; Favorites Only
+          </button>
+          <span id="song-count" class="muted-text">0 songs</span>
+        </div>
+      </div>
+
+      <ul id="song-list" class="song-list" role="list"></ul>
+    </aside>
+
+    <!-- Right Panel: Hybrid Song Viewer & Practice Tools -->
+    <section class="viewer-panel" aria-label="Song Viewer">
+      <div id="viewer-empty" class="viewer-empty">
+        <h2>Pick a Tune or Add One to Your Songbag</h2>
+        <p>
+          Select any song from your library, paste a link in the Quick-Add bar above,
+          or drag the <strong>+ Add to Songbag</strong> Chrome Bookmarklet onto your bookmarks bar.
+        </p>
+        <div class="empty-actions">
+          <button id="btn-empty-new" class="btn btn-primary" type="button">+ Add a Song</button>
+          <button id="btn-empty-bookmarklet" class="btn btn-secondary" type="button">Get Chrome Bookmarklet</button>
+        </div>
+      </div>
+
+      <article id="viewer-active" class="viewer-active" hidden>
+        <div class="viewer-header">
+          <div class="viewer-title-group">
+            <button id="btn-toggle-favorite" class="btn-icon-star" type="button" aria-label="Toggle favorite" title="Toggle favorite">
+              &#9734;
+            </button>
+            <div>
+              <h2 id="view-title"></h2>
+              <div id="view-meta-pills" class="meta-pills"></div>
+            </div>
+          </div>
+
+          <div class="viewer-actions">
+            <button id="btn-mark-practiced" class="btn btn-success" type="button">
+              Mark Practiced (<span id="view-practice-count">0</span>)
+            </button>
+            <a id="btn-open-pdf-top" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              Sheet Music PDF &#8599;
+            </a>
+            <a id="btn-open-original-top" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              Open Original &#8599;
+            </a>
+            <button id="btn-edit-song" class="btn btn-secondary" type="button">Edit</button>
+            <button id="btn-delete-song" class="btn btn-danger" type="button">Delete</button>
+          </div>
+        </div>
+
+        <div class="practice-status-bar">
+          <span id="view-last-practiced" class="muted-text">Not practiced yet</span>
+          <div class="view-mode-tabs" role="tablist" aria-label="Viewer Mode">
+            <button id="tab-snapshot" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="pane-snapshot">
+              Local Copy &amp; Sheet Music
+            </button>
+            <button id="tab-iframe" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="pane-iframe">
+              Live Web (Iframe)
+            </button>
+            <button id="tab-pdf" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="pane-pdf">
+              Sheet Music PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Local Snapshot Copy & Sheet Music Pane (Offline Practice) -->
+        <div id="pane-snapshot" class="viewer-pane" role="tabpanel" aria-labelledby="tab-snapshot">
+          <!-- Sub-mode toggle: Sheet Music | ABC Text | Chords/Lyrics + Play/Stop & Print -->
+          <div class="sheet-toolbar">
+            <div class="sub-mode-tabs" role="tablist" aria-label="Local Copy View">
+              <button id="subtab-sheet" class="subtab-btn" type="button" role="tab" aria-selected="false">
+                Sheet Music
+              </button>
+              <button id="subtab-abc" class="subtab-btn" type="button" role="tab" aria-selected="false">
+                ABC Text
+              </button>
+              <button id="subtab-lyrics" class="subtab-btn active" type="button" role="tab" aria-selected="true">
+                Chords/Lyrics
+              </button>
+            </div>
+
+            <div class="sheet-actions">
+              <button id="btn-play-abc" class="btn btn-small btn-accent" type="button" hidden>
+                &#9654; Play Preview
+              </button>
+              <button id="btn-print-sheet" class="btn btn-small btn-secondary" type="button">
+                Print Sheet Music
+              </button>
+            </div>
+          </div>
+
+          <div id="reader-toolbar" class="reader-toolbar">
+            <div class="reader-controls">
+              <span class="toolbar-label">Font Size:</span>
+              <button id="btn-font-dec" class="btn btn-small" type="button" aria-label="Decrease font size">A&minus;</button>
+              <span id="font-size-label" class="font-size-readout">16px</span>
+              <button id="btn-font-inc" class="btn btn-small" type="button" aria-label="Increase font size">A+</button>
+              <button id="btn-font-reset" class="btn btn-small" type="button">Reset</button>
+
+              <label class="toggle-control">
+                <input id="toggle-monospace" type="checkbox">
+                <span>Monospace (Tabs / Chords / ABC)</span>
+              </label>
+            </div>
+
+            <button id="btn-quick-edit-snapshot" class="btn btn-small btn-secondary" type="button">
+              Edit Snapshot &amp; Notes
+            </button>
+          </div>
+
+          <div id="snapshot-display-wrapper" class="snapshot-card">
+            <div id="sheet-music-container" class="sheet-music-container" hidden>
+              <div id="abc-paper" class="abc-paper"></div>
+              <div id="abc-fallback-notice" class="snapshot-empty-hint" hidden>
+                <p id="abc-fallback-message"></p>
+                <button id="btn-abc-fallback-text" class="btn btn-secondary" type="button">View ABC Text</button>
+              </div>
+            </div>
+            <pre id="view-snapshot" class="snapshot-content"></pre>
+            <div id="snapshot-empty-hint" class="snapshot-empty-hint" hidden>
+              <p>No local snapshot saved yet for offline practice.</p>
+              <button id="btn-add-snapshot-now" class="btn btn-secondary" type="button">Add Lyrics / Chords / Tabs / ABC</button>
+            </div>
+          </div>
+
+          <section class="notes-card" aria-label="Personal Practice Notes">
+            <div class="notes-header">
+              <h3>Personal Practice Notes</h3>
+            </div>
+            <p id="view-notes" class="notes-content"></p>
+          </section>
+        </div>
+
+        <!-- Live Web Sandboxed Iframe Pane -->
+        <div id="pane-iframe" class="viewer-pane" role="tabpanel" aria-labelledby="tab-iframe" hidden>
+          <div id="iframe-fallback-banner" class="iframe-fallback-banner">
+            <div class="fallback-text">
+              <strong>Live Web Viewer</strong>
+              <span id="iframe-host-label" class="muted-text"></span>
+              <p class="fallback-note">
+                If a song site blocks embedding (blank frame or refused connection), open the original page or switch to your offline Local Snapshot Copy.
+              </p>
+            </div>
+            <div class="fallback-actions">
+              <button id="btn-iframe-open-original" class="btn btn-accent" type="button">
+                Site Blocked? Open Original &#8599;
+              </button>
+              <button id="btn-switch-to-snapshot" class="btn btn-secondary" type="button">
+                Use Local Snapshot
+              </button>
+            </div>
+          </div>
+
+          <div id="iframe-offline-notice" class="iframe-notice" hidden>
+            <h3>You are currently offline</h3>
+            <p>External song websites are intentionally not cached. Switch to Local Snapshot Copy to keep practicing offline.</p>
+            <button id="btn-offline-to-snapshot" class="btn btn-primary" type="button">Open Local Snapshot Copy</button>
+          </div>
+
+          <div id="iframe-no-url-notice" class="iframe-notice" hidden>
+            <h3>No external URL attached</h3>
+            <p>Add a link from thesession.org, chordie.com, bluegrass.com, or any tune site to view it here.</p>
+            <button id="btn-add-url-now" class="btn btn-secondary" type="button">Add URL in Editor</button>
+          </div>
+
+          <div id="iframe-container" class="iframe-container">
+            <iframe
+              id="song-iframe"
+              title="External song sheet"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Sheet Music PDF Pane -->
+        <div id="pane-pdf" class="viewer-pane" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div id="pdf-banner" class="iframe-fallback-banner">
+            <div class="fallback-text">
+              <strong>Sheet Music PDF</strong>
+              <span id="pdf-host-label" class="muted-text"></span>
+              <p class="fallback-note">
+                If your browser or the PDF host blocks inline embedding, click &ldquo;Open PDF&rdquo; to view or print directly.
+              </p>
+            </div>
+            <div class="fallback-actions">
+              <a id="btn-pdf-open-external" class="btn btn-accent" href="#" target="_blank" rel="noopener noreferrer">
+                Open PDF &#8599;
+              </a>
+              <button id="btn-pdf-to-snapshot" class="btn btn-secondary" type="button">
+                Back to Local Copy
+              </button>
+            </div>
+          </div>
+
+          <div id="pdf-offline-notice" class="iframe-notice" hidden>
+            <h3>You are currently offline</h3>
+            <p>External PDF links require an internet connection. Switch to Local Copy &amp; Sheet Music to practice offline.</p>
+            <button id="btn-pdf-offline-snapshot" class="btn btn-primary" type="button">Open Local Copy</button>
+          </div>
+
+          <div id="pdf-no-url-notice" class="iframe-notice" hidden>
+            <h3>No Sheet Music PDF attached</h3>
+            <p>Add a direct PDF URL (for printable sheet music with chords or lyrics) in the song editor.</p>
+            <button id="btn-add-pdf-now" class="btn btn-secondary" type="button">Add PDF URL in Editor</button>
+          </div>
+
+          <div id="pdf-container" class="iframe-container">
+            <iframe
+              id="pdf-iframe"
+              title="Sheet music PDF viewer"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span class="muted-text">American &amp; Irish Songbag &middot; Offline-ready banjo &amp; singing practice</span>
+    <a href="#privacy-settings" id="link-privacy-settings" class="footer-link">Privacy Settings</a>
+  </footer>
+
+  <!-- Add / Edit Song Modal -->
+  <dialog id="song-modal" class="modal" aria-labelledby="song-modal-title">
+    <form id="song-form" class="modal-form" method="dialog">
+      <div class="modal-header">
+        <h2 id="song-modal-title">Add Song</h2>
+        <button id="btn-close-song-modal" class="btn-close" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <input id="edit-song-id" type="hidden">
+
+        <div class="form-grid">
+          <div class="form-field full-width">
+            <label for="edit-title">Title *</label>
+            <input id="edit-title" type="text" required placeholder="e.g., Cripple Creek or The Kesh Jig">
+          </div>
+
+          <div class="form-field full-width">
+            <label for="edit-url">External URL (http:// or https://)</label>
+            <input id="edit-url" type="url" placeholder="https://thesession.org/tunes/55">
+          </div>
+
+          <div class="form-field full-width">
+            <label for="edit-pdf-url">Sheet Music PDF URL (optional, http:// or https://)</label>
+            <input id="edit-pdf-url" type="url" placeholder="https://example.org/sheet-music/song.pdf">
+          </div>
+
+          <div class="form-field">
+            <label for="edit-tradition">Tradition</label>
+            <select id="edit-tradition">
+              <option value="American">American</option>
+              <option value="Irish">Irish</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-genre">Genre</label>
+            <input id="edit-genre" type="text" list="genre-suggestions" placeholder="Old-Time, Bluegrass, Jig, Reel...">
+            <datalist id="genre-suggestions">
+              <option value="Old-Time"></option>
+              <option value="Bluegrass"></option>
+              <option value="Folk Ballad"></option>
+              <option value="Appalachian"></option>
+              <option value="Irish Jig"></option>
+              <option value="Irish Reel"></option>
+              <option value="Hornpipe"></option>
+              <option value="Irish Ballad"></option>
+              <option value="Waltz"></option>
+              <option value="Air"></option>
+            </datalist>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-key">Key</label>
+            <input id="edit-key" type="text" list="key-suggestions" placeholder="G, D, A, C, Am, D Mixolydian...">
+            <datalist id="key-suggestions">
+              <option value="G"></option>
+              <option value="D"></option>
+              <option value="A"></option>
+              <option value="C"></option>
+              <option value="E"></option>
+              <option value="F"></option>
+              <option value="Am"></option>
+              <option value="Em"></option>
+              <option value="Dm"></option>
+              <option value="G Modal"></option>
+              <option value="D Mixolydian"></option>
+            </datalist>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-tuning">Banjo Tuning</label>
+            <select id="edit-tuning">
+              <option value="Open G">Open G (gDGBD)</option>
+              <option value="Double C">Double C (gCGCD)</option>
+              <option value="Sawmill">Sawmill (gDGCD)</option>
+              <option value="Standard">Standard (gCGBD / Tenor CGDA / GDAE)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-capo">Capo (0–12)</label>
+            <input id="edit-capo" type="number" min="0" max="12" value="0">
+          </div>
+
+          <div class="form-field">
+            <label for="edit-bpm">Target BPM</label>
+            <input id="edit-bpm" type="number" min="30" max="300" placeholder="e.g., 110">
+          </div>
+
+          <div class="form-field full-width">
+            <label class="checkbox-label">
+              <input id="edit-favorite" type="checkbox">
+              <span>Mark as Favorite</span>
+            </label>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="edit-snapshot">Local Snapshot Copy (Lyrics, Chords, Tabs, or ABC Notation — stored offline)</label>
+            <textarea
+              id="edit-snapshot"
+              rows="9"
+              placeholder="Paste lyrics, chord charts, ASCII banjo tab, or ABC notation here for offline practice..."
+            ></textarea>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="edit-notes">Personal Practice Notes</label>
+            <textarea
+              id="edit-notes"
+              rows="3"
+              placeholder="e.g., Drop thumb on B part, sing in A with capo 2, watch tempo on chorus..."
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-cancel-song-modal" class="btn btn-secondary" type="button">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Song</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Draggable Chrome Bookmarklet Generator Modal -->
+  <dialog id="bookmarklet-modal" class="modal" aria-labelledby="bookmarklet-modal-title">
+    <div class="modal-form">
+      <div class="modal-header">
+        <h2 id="bookmarklet-modal-title">One-Click &ldquo;Add to Songbag&rdquo; Bookmarklet</h2>
+        <button id="btn-close-bookmarklet-modal" class="btn-close" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p>
+          Drag the button below onto your Chrome Bookmarks Bar. Whenever you are on
+          <strong>thesession.org</strong>, <strong>chordie.com</strong>, <strong>bluegrass.com</strong>,
+          or any lyrics/tab site, highlight any lyrics, chords, or ABC notation you want saved offline,
+          then click the bookmarklet!
+        </p>
+
+        <div class="bookmarklet-stage">
+          <a id="bookmarklet-drag-link" class="bookmarklet-pill" href="#">+ Add to Songbag</a>
+          <p class="muted-text">Drag this button to your Bookmarks Bar (don&rsquo;t just click it here).</p>
+        </div>
+
+        <div class="form-field">
+          <label for="bookmarklet-base-url">Songbag App URL (auto-detected)</label>
+          <input id="bookmarklet-base-url" type="url" autocomplete="off">
+          <small class="muted-text">Change this if you want to generate the bookmarklet for a hosted URL (e.g., GitHub Pages).</small>
+        </div>
+
+        <div class="form-field">
+          <label for="bookmarklet-code">Generated Bookmarklet Code</label>
+          <textarea id="bookmarklet-code" rows="4" readonly></textarea>
+        </div>
+
+        <div class="bookmarklet-actions">
+          <button id="btn-copy-bookmarklet" class="btn btn-primary" type="button">Copy Bookmarklet Code</button>
+          <button id="btn-test-bookmarklet" class="btn btn-secondary" type="button">Test Sample Add</button>
+        </div>
+
+        <div class="share-target-tip">
+          <h3>Mobile &amp; Android Web Share Target</h3>
+          <p>
+            Once you install this PWA, <strong>Songbag</strong> also appears in your device&rsquo;s native
+            <em>Share</em> sheet so you can share song pages directly from Chrome.
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-done-bookmarklet" class="btn btn-secondary" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Import Mode Modal -->
+  <dialog id="import-modal" class="modal modal-compact" aria-labelledby="import-modal-title">
+    <div class="modal-form">
+      <div class="modal-header">
+        <h2 id="import-modal-title">Import Songbag Backup</h2>
+        <button id="btn-close-import-modal" class="btn-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="import-summary-text"></p>
+        <div class="import-mode-options">
+          <label class="radio-card">
+            <input type="radio" name="import-mode" value="merge" checked>
+            <div>
+              <strong>Merge with existing songs</strong>
+              <span class="muted-text">Keeps your current library and adds/updates songs from the backup file.</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="import-mode" value="replace">
+            <div>
+              <strong>Replace entire songbag</strong>
+              <span class="muted-text">Replaces all current songs with the backup file contents.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-import" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="btn-confirm-import" class="btn btn-primary" type="button">Import Songs</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Compact Non-Blocking Consent Mode v2 Banner -->
+  <aside id="consent-banner" class="consent-banner" role="region" aria-label="Analytics consent" hidden>
+    <div class="consent-banner-inner">
+      <p class="consent-text">
+        We use Google Analytics to measure app usage (no lyrics, chords, or personal notes are ever sent).
+      </p>
+      <div class="consent-actions">
+        <button id="btn-consent-accept" class="btn btn-consent" type="button">Accept Analytics</button>
+        <button id="btn-consent-decline" class="btn btn-consent" type="button">Decline</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
