@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const CACHE_NAME = 'songbag-shell-v3';
+const CACHE_NAME = 'songbag-shell-v5';
 const ABCJS_CDN_URL = 'https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js';
 
 const APP_SHELL_FILES = [
@@ -13,6 +13,7 @@ const APP_SHELL_FILES = [
   './index.html',
   './styles.css',
   './app.js',
+  './starter-songs.json',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'

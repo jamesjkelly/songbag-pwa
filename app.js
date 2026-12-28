@@ -746,19 +746,64 @@
     };
   }
 
-  function loadSongs() {
+  function getSavedSongsFromStorage() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.SONGS);
-      if (raw === null) {
-        const seeded = createStarterSongs();
-        saveSongs(seeded);
-        return seeded;
+      if (raw === null || !raw.trim()) {
+        return null;
       }
       const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return [];
+      if (!Array.isArray(parsed)) return null;
       return parsed.map(normalizeSong);
     } catch (_) {
-      return [];
+      return null;
+    }
+  }
+
+  function loadStarterSongsFromFile() {
+    if (typeof window.fetch !== 'function') {
+      return Promise.resolve({ songs: createStarterSongs().map(normalizeSong), prefs: null });
+    }
+    return window.fetch('./starter-songs.json')
+      .then(function onResp(resp) {
+        if (!resp || !resp.ok) {
+          throw new Error('Failed to fetch starter-songs.json');
+        }
+        return resp.json();
+      })
+      .then(function onJson(parsed) {
+        const rawList = Array.isArray(parsed)
+          ? parsed
+          : (parsed && Array.isArray(parsed.songs) ? parsed.songs : null);
+        if (!rawList) {
+          throw new Error('Invalid starter-songs.json payload');
+        }
+        const songs = rawList
+          .filter(function isObj(item) {
+            return item && typeof item === 'object';
+          })
+          .map(normalizeSong);
+        const prefs = parsed && !Array.isArray(parsed) && parsed.prefs && typeof parsed.prefs === 'object'
+          ? parsed.prefs
+          : null;
+        return { songs: songs, prefs: prefs };
+      })
+      .catch(function onStarterErr() {
+        return { songs: createStarterSongs().map(normalizeSong), prefs: null };
+      });
+  }
+
+  function applyPrefsObject(parsed) {
+    if (!parsed || typeof parsed !== 'object') return;
+    const fs = Number.parseInt(parsed.fontSize, 10);
+    if (Number.isFinite(fs)) {
+      state.prefs.fontSize = Math.min(FONT_MAX, Math.max(FONT_MIN, fs));
+    }
+    if (typeof parsed.monospace === 'boolean') {
+      state.prefs.monospace = parsed.monospace;
+    }
+    if (parsed.preferredView === 'iframe' || parsed.preferredView === 'snapshot' || parsed.preferredView === 'pdf') {
+      state.prefs.preferredView = parsed.preferredView;
     }
   }
 
@@ -775,16 +820,7 @@
       const raw = localStorage.getItem(STORAGE_KEYS.PREFS);
       if (!raw) return;
       const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object') {
-        const fs = Number.parseInt(parsed.fontSize, 10);
-        if (Number.isFinite(fs)) {
-          state.prefs.fontSize = Math.min(FONT_MAX, Math.max(FONT_MIN, fs));
-        }
-        state.prefs.monospace = Boolean(parsed.monospace);
-        if (parsed.preferredView === 'iframe' || parsed.preferredView === 'snapshot' || parsed.preferredView === 'pdf') {
-          state.prefs.preferredView = parsed.preferredView;
-        }
-      }
+      applyPrefsObject(parsed);
     } catch (_) {
       // Keep default prefs
     }
@@ -1137,7 +1173,7 @@
     dom.viewSnapshot.style.fontSize = state.prefs.fontSize + 'px';
     dom.fontSizeLabel.textContent = state.prefs.fontSize + 'px';
     dom.toggleMonospace.checked = state.prefs.monospace;
-    dom.viewSnapshot.classList.toggle('monospace', state.prefs.monospace);
+    dom.viewSnapshot.classList.toggle('monospace', state.prefs.monospace || state.localSubMode === 'abc');
   }
 
   function renderSongList() {
@@ -1570,6 +1606,24 @@
   }
 
   // ---------- Song Editor Modal ----------
+  function autoResizeSnapshotTextarea() {
+    const el = dom.editSnapshot;
+    if (!el) return;
+
+    const modalBody = dom.songModal ? dom.songModal.querySelector('.modal-body') : null;
+    const prevScrollTop = modalBody ? modalBody.scrollTop : 0;
+
+    el.style.height = 'auto';
+    const computed = window.getComputedStyle(el);
+    const borderY = (parseFloat(computed.borderTopWidth) || 0) + (parseFloat(computed.borderBottomWidth) || 0);
+    const targetHeight = Math.max(220, el.scrollHeight + borderY);
+    el.style.height = targetHeight + 'px';
+
+    if (modalBody) {
+      modalBody.scrollTop = prevScrollTop;
+    }
+  }
+
   function openSongModal(songToEdit) {
     if (songToEdit) {
       dom.songModalTitle.textContent = 'Edit Song';
@@ -1595,6 +1649,8 @@
       dom.editCapo.value = '0';
     }
     dom.songModal.showModal();
+    autoResizeSnapshotTextarea();
+    window.requestAnimationFrame(autoResizeSnapshotTextarea);
     dom.editTitle.focus();
   }
 
@@ -1960,6 +2016,10 @@
     dom.btnEmptyBookmarklet.addEventListener('click', openBookmarkletModal);
 
     // Song Modal
+    dom.editSnapshot.addEventListener('input', autoResizeSnapshotTextarea);
+    dom.editSnapshot.addEventListener('paste', function onSnapshotPaste() {
+      window.requestAnimationFrame(autoResizeSnapshotTextarea);
+    });
     dom.btnCloseSongModal.addEventListener('click', function onCloseSong() {
       dom.songModal.close();
     });
@@ -2091,9 +2151,22 @@
   }
 
   // ---------- Bootstrap ----------
+  function finishStartupSelection() {
+    // Handle ?add=1&url=...&title=...&text=... or Web Share Target params
+    const handledIncoming = handleIncomingAddParams();
+
+    if (!handledIncoming) {
+      if (state.songs.length) {
+        selectSong(state.songs[0].id, { trackOpen: false });
+      } else {
+        renderSongList();
+        renderViewer();
+      }
+    }
+  }
+
   function init() {
     loadPrefs();
-    state.songs = loadSongs();
     state.viewMode = state.prefs.preferredView;
 
     renderNetworkStatus();
@@ -2112,17 +2185,41 @@
       is_online: navigator.onLine
     });
 
-    // Handle ?add=1&url=...&title=...&text=... or Web Share Target params
-    const handledIncoming = handleIncomingAddParams();
-
-    if (!handledIncoming) {
-      if (state.songs.length) {
-        selectSong(state.songs[0].id, { trackOpen: false });
-      } else {
-        renderSongList();
-        renderViewer();
-      }
+    const savedSongs = getSavedSongsFromStorage();
+    if (savedSongs !== null) {
+      state.songs = savedSongs;
+      finishStartupSelection();
+      return;
     }
+
+    // First visit / empty storage: seed from ./starter-songs.json without overwriting later edits
+    loadStarterSongsFromFile().then(function onStarterLoaded(result) {
+      const latestSaved = getSavedSongsFromStorage();
+      if (latestSaved !== null) {
+        state.songs = latestSaved;
+        finishStartupSelection();
+        return;
+      }
+
+      if (result.prefs) {
+        let hasSavedPrefs = false;
+        try {
+          hasSavedPrefs = localStorage.getItem(STORAGE_KEYS.PREFS) !== null;
+        } catch (_) {
+          hasSavedPrefs = true;
+        }
+        if (!hasSavedPrefs) {
+          applyPrefsObject(result.prefs);
+          savePrefs();
+          state.viewMode = state.prefs.preferredView;
+          renderReaderPrefs();
+        }
+      }
+
+      state.songs = result.songs;
+      saveSongs(state.songs);
+      finishStartupSelection();
+    });
   }
 
   init();
