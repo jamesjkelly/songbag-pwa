@@ -1,6 +1,6 @@
 {
   "schema": "songbag-pwa-v1",
-  "exportedAt": "2026-12-28T23:15:08.160Z",
+  "exportedAt": "2026-12-30T01:11:21.000Z",
   "prefs": {
     "fontSize": 16,
     "monospace": true,
@@ -9,8 +9,8 @@
   "songs": [
     {
       "id": "e846c14c-ddfd-4036-a770-4331d285e8e8",
-      "title": "sloop John b",
-      "url": "https://www.chordie.com/source-songs/1693315/",
+      "title": "blackberry blossum",
+      "url": "https://thesession.org/tunes/1365",
       "pdfUrl": "",
       "tradition": "American",
       "genre": "",
@@ -18,18 +18,18 @@
       "tuning": "Open G",
       "capo": 0,
       "bpm": null,
-      "favorite": false,
+      "favorite": true,
       "practiceCount": 0,
       "lastPracticedAt": null,
-      "notes": "Lyrics\nWe come on the sloop John B\nMy grandfather and me\nAround Nassau town, we did roam\nDrinking all night\nGot into a fight\nWell, I feel so broke up\nI want to go home\nSo hoist up the John B's sail\nSee how the mainsail sets\nCall for the captain ashore\nLet me go home\nLet me go home\nI wanna go home, yeah-yeah, yeah\nWell, I feel so broke up\nI wanna go home\nThe first mate he got drunk\nAnd broke in the captain's trunk\nThe constable had to come and take him away\nSheriff John Stone\nWhy don't you leave me alone? Yeah, yeah\nWell, I feel so broke up\nI wanna go home\nSo hoist up the John B's sail\nSee how the mainsail sets\nCall for the captain ashore\nLet me go home\nLet me go home\nI wanna go home\nLet me go home\nWhy don't you let me go home?\nHoist up the John B's sail (hoist up the John B)\nWell, I feel so broke up\nI wanna go home\nLet me go home\nThe poor cook, he caught the fits\nAnd threw away all my grits\nAnd then he took, and he ate up all of my corn\nLet me go home\nWhy don't they let me go home?\nThis is the worst trip\nI've ever been on\nSo hoist up the John B's sail\nSee how the mainsail sets\nCall for the captain ashore\nLet me go home\nLet me go home\nI wanna go home\nLet me go home",
-      "snapshot": "",
+      "notes": "",
+      "snapshot": "\nX: 1\nT: The Blackberry Blossom\nR: reel\nM: 4/4\nL: 1/8\nK: Gmaj\nge|dBAc BGGA|B2BA (3Bcd ge|dBAc BG~G2|eaag ageg|\ndBAc BG~G2|DBBA B2ge|dBAc BG~G2|eaag agef||\ng2gf gaba|~g3b agef|g2gd gbag|eaag agef|\n~g3f gaba|gfgb ~a2ga|(3bag af gfed|eaag a2||\n\n",
       "createdAt": "2026-12-28T23:01:08.672Z",
-      "updatedAt": "2026-12-28T23:09:56.630Z"
+      "updatedAt": "2026-12-30T01:05:51.459Z"
     },
     {
       "id": "c65effd9-8c6b-4d74-bef3-33811d6a813c",
-      "title": "Wagon Wheel by Old Crow Medicine Show – Guitar Chords and Lyrics · Chordie",
-      "url": "https://www.chordie.com/source-songs/1693315/",
+      "title": "fishers hornpipe",
+      "url": "https://thesession.org/tunes/872",
       "pdfUrl": "",
       "tradition": "American",
       "genre": "",
@@ -41,9 +41,9 @@
       "practiceCount": 0,
       "lastPracticedAt": null,
       "notes": "\n\nLyrics\nHeading down south to the land of the pines\nI'm thumbing my way into North Caroline\nStaring up the road and pray to God I see headlights\nI made it down the coast in 17 hours\nPicking me a bouquet of dogwood flowers\nAnd I'm a-hoping for Raleigh, I can see my baby tonight\nSo rock me, mama, like a wagon wheel\nRock me, mama, any way you feel\nHey, mama, rock me\nRock me, mama, like the wind and the rain\nRock me, mama, like a southbound train\nHey, mama, rock me\nRunning from the cold up in New England\nI was born to be a fiddler in an old-time string band\nMy baby plays the guitar, I pick a banjo now\nOh, north-country winters keep a-getting me down\nLost my money playing poker, so I had to leave town\nBut I ain't turning back to living that old life no more\nSo rock me, mama, like a wagon wheel\nRock me, mama, any way you feel\nHey, mama, rock me\nYeah, rock me, mama, like the wind and the rain\nRock me, mama, like a southbound train\nHey, mama, rock me\nWalking to the south out of Roanoke\nI caught a trucker out of Philly, had a nice long toke\nBut he's a-headed west from the Cumberland gap\nTo Johnson City, Tennessee\nAnd I got to get a move on before the sun\nI hear my baby calling my name, and I know that she's the only one\nAnd if I die in Raleigh, at least I will die free\nSo rock me, mama, like a wagon wheel\nRock me, mama, any way you feel\nHey, mama, rock me\nOh, rock me, mama, like the wind and the rain\nRock me, mama, like a southbound train\nHey, hey, mama, rock me, oh\nSo rock me, mama, like a wagon wheel\nRock me, mama, any way you feel (oh, I wanna feel)\nHey, hey, mama, rock me\nMama, rock me, mama, rock me\nRock me, mama, like the wind and the rain (oh)\nRock me, mama, like a southbound train\nHey, yeah, yeah, mama, rock me\nYou can rock me, rock me",
-      "snapshot": "Intro Chords\nG\n \nD\n \nEm\n\nC\n",
+      "snapshot": "\nX: 1\nT: Fisher's\nR: hornpipe\nM: 4/4\nL: 1/8\nK: Gmaj\n(3def|:gdBd cedc|BGBd cedc|BGBd Bedc|BdcB AB (3def|\ngdBd cedc|BGBd cedc|defg agfa|1 g2 b2 g2 (3def:|2 g2 b2 g2 fg||\n|:afdg afdg|bgdg bgdg|afdf ad'_d'b|agfe dg=fg|\necGc egfe|dBGB dgfe|defg fgaf|1 g2 b2 g2 fg:|2 g2 b2 g2||\n\n",
       "createdAt": "2026-12-28T22:57:07.527Z",
-      "updatedAt": "2026-12-28T23:10:49.453Z"
+      "updatedAt": "2026-12-30T01:03:28.596Z"
     },
     {
       "id": "3ce12746-aac6-485e-b9b8-b496fc3a6cf3",
@@ -103,25 +103,6 @@
       "updatedAt": "2026-12-28T22:42:10.287Z"
     },
     {
-      "id": "fa261ca9-bef4-472f-b406-5b823ba41591",
-      "title": "Cripple Creek",
-      "url": "https://www.chordie.com/",
-      "pdfUrl": "",
-      "tradition": "American",
-      "genre": "Old-Time",
-      "key": "A",
-      "tuning": "Open G",
-      "capo": 2,
-      "bpm": 120,
-      "favorite": true,
-      "practiceCount": 0,
-      "lastPracticedAt": null,
-      "notes": "Capo 2 (spike 5th string at 7th fret) for key of A. Keep right-hand thumb steady on the slide in the A part.",
-      "snapshot": "Cripple Creek (Traditional — Open G, Capo 2 for A)\nChords (relative to G):  A-part: | G | G | C G | D G |   B-part: | G | G | G D | G |\n\n[Verse 1]\nG\nI got a gal at the head of the creek,\nC        G          D          G\nGoin' up to see her 'bout the middle of the week.\nG\nKiss her on the mouth, just as sweet as any wine,\nC          G             D          G\nWraps herself around me like a sweet potato vine.\n\n[Chorus]\nG\nGoin' up Cripple Creek, goin' in a run,\nG                     D        G\nGoin' up Cripple Creek to have some fun.\n\n[Basic Clawhammer A-Part Sketch (gDGBD)]\nd |---0---0---|---2---0---|---0-------|-----------|\nB |---0---0---|---1---0---|---0-------|---0-------|\nG |-2s4-------|-0---------|-2p0-------|---0-------|\nD |-----------|-----------|-----2-0---|-----------|\ng |-----0---0-|-----0---0-|---------0-|-----0---0-|",
-      "createdAt": "2026-12-27T23:40:08.987Z",
-      "updatedAt": "2026-12-27T23:40:08.987Z"
-    },
-    {
       "id": "b6a771d2-b6d5-4696-afac-3f4277c878a2",
       "title": "The Kesh Jig",
       "url": "https://thesession.org/tunes/55",
@@ -142,8 +123,8 @@
     },
     {
       "id": "60c1c21c-e35a-4053-bd2b-c917058d0236",
-      "title": "Cluck Old Hen",
-      "url": "https://thesession.org/tunes/2233",
+      "title": "Arkansas travler",
+      "url": "https://thesession.org/tunes/5583",
       "pdfUrl": "",
       "tradition": "American",
       "genre": "Old-Time",
@@ -155,9 +136,9 @@
       "practiceCount": 0,
       "lastPracticedAt": null,
       "notes": "Sawmill / Mountain Minor (gDGCD), capo 2 for A modal. Strong accent on the flat 7th (F natural relative to G).",
-      "snapshot": "Cluck Old Hen (Traditional — Sawmill Tuning gDGCD, Capo 2)\nModal feel: G5 / F / G5\n\n[Chorus]\nCluck old hen, cluck and sing,\nAin't laid an egg since way last spring.\nCluck old hen, cluck and squall,\nAin't laid an egg since way last fall.\n\n[Verse]\nMy old hen's a good old hen,\nShe lays eggs for the railroad men.\nSometimes one, sometimes two,\nSometimes enough for the whole darn crew.",
+      "snapshot": "\nX: 1\nT: The Arkansas Traveler\nR: reel\nM: 4/4\nL: 1/8\nK: Dmaj\nB,C|:DFED B,2B,2|A,2A,2 D4|E2E2 F2F2|DFED B,2A,2|\nDFED B,2B,2|A,2A,2 D4|dcdA BdAG|1 FDEC D2B,C:|2 FDEC D2fg||\n|:agfa gfeg|fedf edce|dcdf edeg|fedf e2fg|\nagfa gfeg|fedf edce|dcdA BdAG|1 FDEC D2fg:|2 FDEC D2|\n\n",
       "createdAt": "2026-12-27T23:40:08.987Z",
-      "updatedAt": "2026-12-27T23:40:08.987Z"
+      "updatedAt": "2026-12-30T01:08:26.555Z"
     },
     {
       "id": "db401107-12e5-4a60-a34d-2921165ba5b8",
@@ -180,8 +161,8 @@
     },
     {
       "id": "0127a63c-ba80-4e9f-927b-e5b3bb2456e4",
-      "title": "The Star of the County Down",
-      "url": "https://www.bluegrass.com/",
+      "title": "wise made",
+      "url": "https://thesession.org/tunes/118",
       "pdfUrl": "",
       "tradition": "Irish",
       "genre": "Irish Ballad",
@@ -193,9 +174,9 @@
       "practiceCount": 0,
       "lastPracticedAt": null,
       "notes": "Steady ballad lilt. Sing verses with light backup strum, swell dynamically on the chorus.",
-      "snapshot": "The Star of the County Down (Traditional Irish Ballad)\nKey: Em\n\n[Verse 1]\n     Em                 G      D\nNear Banbridge town in the County Down,\n    Em             Bm\nOne morning last July,\n       Em             G      D\nFrom a boreen green came a sweet colleen,\n    Em        D      Em\nAnd she smiled as she passed me by.\n\n[Chorus]\n         G             D\nFrom Bantry Bay up to Derry Quay,\n     Em              Bm\nAnd from Galway to Dublin town,\n   Em                  G        D\nNo maid I've seen like the brown colleen,\n         Em      D      Em\nThat I met in the County Down.",
+      "snapshot": "\nX: 1\nT: The Wise Maid\nR: reel\nM: 4/4\nL: 1/8\nK: Dmaj\n|:DE|F2FG FEDE|FAAB AFED|d2eg fdec|dBAG BEED|\nF2FG FEDE|FAAB AFED|d2eg fdec|dBAG FD:|\n|:FA|d2AG FDFA|dfaf gfeg|fedf eAcA|dfed cA A2|\nBAGB ADFD|dfaf gfed|Bdce dBAG|FGEF D2:|\n\n",
       "createdAt": "2026-12-27T23:40:08.987Z",
-      "updatedAt": "2026-12-27T23:40:08.987Z"
+      "updatedAt": "2026-12-30T01:10:19.950Z"
     }
   ]
 }
